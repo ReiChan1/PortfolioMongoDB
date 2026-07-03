@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MongoDB View</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      color: #333;
+      background: #f9f9f9;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #f7accf;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f2f2f2;
+      text-align: left;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Senate Resolutions</h1>
+  <% if (documents.length === 0) { %>
+    <p>No documents found.</p>
+  <% } else { %>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Introduced By</th>
+          <th>Date Published</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% documents.forEach(doc => { %>
+          <tr>
+            <td><%= doc.name %></td>
+            <td><%= doc.description %></td>
+            <td><%= doc.introducedBy.join(', ') %></td>
+            <td><%= new Date(doc.datePublished).toLocaleDateString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</body>
+</html>

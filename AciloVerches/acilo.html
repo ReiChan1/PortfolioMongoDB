@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Acilo | Verches Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: url('https://i.pinimg.com/736x/d5/72/b5/d572b58ff4382048c4ba0c70b654c4b3.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #e6f1ff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 25, 47, 0.8);
+      z-index: -1;
+    }
+
+    .navbar {
+      background-color: rgba(10, 25, 47, 0.9);
+      padding: 1.5rem 2rem;
+      position: fixed;
+      width: 100%;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+    }
+
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      color: #ccd6f6;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+      color: #64ffda;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #64ffda;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links li .nav-current {
+      color: #64ffda;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      position: relative;
+      cursor: default;
+      border-bottom: 2px solid #64ffda;
+    }
+
+    .nav-links li a:hover::after {
+      width: 100%;
+    }
+
+    .main-container {
+      display: flex;
+      padding-top: 64px;
+      min-height: 100vh;
+    }
+
+    .banner-selector {
+      width: 300px;
+      padding: 2rem;
+      background-color: rgba(255, 183, 197, 0.1);
+      border-right: 1px solid rgba(197, 223, 241, 0.3);
+    }
+
+    .banner-selector h2 {
+      color: #f7accf;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+    }
+
+    .banner-list {
+      list-style: none;
+    }
+
+    .banner-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .banner-item button {
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: 1px solid #f7accf;
+      color: #fef4f8;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .banner-item button:hover {
+      background-color: rgba(197, 223, 241, 0.15);
+      box-shadow: 0 5px 15px rgba(197, 223, 241, 0.3);
+    }
+
+    .banner-item button.active {
+      background-color: rgba(247, 172, 207, 0.3);
+      color: #f7accf;
+    }
+
+    .content-display {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  min-height: 500px; 
+}
+
+
+    .content-wrapper {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  min-height: 500px; 
+}
+
+
+    .text-content {
+      flex: 1;
+      height: 500px;
+      overflow-y: auto;
+      padding: 2rem;
+      background-color: rgba(197, 223, 241, 0.1);
+      border: 1px solid rgba(255, 183, 197, 0.2);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px -10px rgba(255, 183, 197, 0.2);
+      position: relative;
+    }
+
+    .text-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .text-content::-webkit-scrollbar-thumb {
+      background-color: rgba(247, 172, 207, 0.4);
+      border-radius: 3px;
+    }
+
+    .content-tab {
+      display: none;
+    }
+
+    .content-tab.active {
+      display: block;
+    }
+
+    .text-content h2 {
+      color: #f7accf;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+    }
+
+    .text-content p,
+    .text-content ul,
+    .text-content ul li {
+      line-height: 1.6;
+      color: #fef4f8;
+      margin-bottom: 1rem;
+    }
+
+    .text-content,
+.image-container {
+  transition: opacity 0.3s ease, visibility 0.0s ease;
+}
+
+
+    .text-content ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      background-color: rgba(255, 183, 197, 0.1);
+      border: 1px solid rgba(255, 183, 197, 0.3);
+      box-shadow: 0 5px 15px rgba(255, 183, 197, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 1rem;
+      color: #fef4f8;
+    }
+
+    .table thead {
+      background-color: rgba(247, 172, 207, 0.15);
+    }
+
+    .table thead th {
+      color: #f7accf;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255, 183, 197, 0.3);
+    }
+
+    .table tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(255, 183, 197, 0.1);
+    }
+
+    .table tbody tr:hover {
+      background-color: rgba(197, 223, 241, 0.1);
+    }
+
+    .image-container {
+      width: 350px;
+      height: 500px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px -10px rgba(197, 223, 241, 0.5);
+      background-color: rgba(255, 183, 197, 0.05);
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #works-content {
+  display: none;
+  position: top;
+  top: 64px; /* navbar height */
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 64px);
+  padding: 0;
+  margin: 0;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(10, 25, 47, 0.8); /* optional background to fill space */
+  z-index: 1;
+}
+
+
+#works-content.active {
+  display: flex;
+}
+
+#works-content iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border-radius: 10px;
+  background-color: white;
+}
+
+
+
+    @media (max-width: 1024px) {
+      .main-container {
+        flex-direction: column;
+      }
+
+      .banner-selector {
+  width: 300px;
+  padding: 2rem;
+  background-color: rgba(255, 183, 197, 0.1);
+  border-right: 1px solid rgba(197, 223, 241, 0.3);
+  min-height: 500px;
+}
+
+
+      .content-wrapper {
+        flex-direction: column-reverse;
+      }
+
+      .image-container {
+        width: 250px;
+        height: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="verches.html">Myco</a></li>
+      <li><span class="nav-current">Rei</span></li>
+    </ul>
+  </nav>
+
+  <div class="main-container">
+    <div class="banner-selector">
+      <h2>Rei</h2>
+      <ul class="banner-list">
+        <li class="banner-item"><button onclick="showContent('about', event)" class="active">About Me</button></li>
+        <li class="banner-item"><button onclick="showContent('education', event)">Education</button></li>
+        <li class="banner-item"><button onclick="showContent('experience', event)">Experience</button></li>
+        <li class="banner-item"><button onclick="showContent('milestones', event)">Milestones</button></li>
+        <li class="banner-item"><button onclick="showContent('works', event)">Works</button></li>
+      </ul>
+    </div>
+
+    <div class="content-display">
+      <div class="content-wrapper">
+
+        <div class="text-content">
+          <div id="about-content" class="content-tab active">
+            <h2>About Me</h2>
+            <p>"ᴛᴇᴄʜɴᴏʟᴏɢʏ ɪᴛꜱᴇʟꜰ ɪꜱ ɴᴇɪᴛʜᴇʀ ɢᴏᴏᴅ ɴᴏʀ ʙᴀᴅ. ᴘᴇᴏᴘʟᴇ ᴀʀᴇ ɢᴏᴏᴅ ᴏʀ ʙᴀᴅ. - ɴ. ᴊᴀɪɴ</p>
+            <p><strong>I am Rachel Palisoc Acilo, a third-year BS Information Technology program student. </strong></p>
+            <p>I believe that in service, we find our greatest rewards. ✨</p>
+          </div>
+
+          <div id="education-content" class="content-tab">
+            <h2>Education</h2>
+            <table class="table">
+              <thead>
+                <tr><th>School Name</th><th>Year</th><th>Remarks</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>De La Salle University – Dasmariñas</td><td>2022 - 2026</td><td>College Student</td></tr>
+                <tr><td>Infant Jesus Academy of Silang Inc.</td><td>2020 - 2022</td><td>Senior High School Student</td></tr>
+                <tr><td>Infant Jesus Academy of Silang Inc.</td><td>2016 - 2020</td><td>Junior High School Student</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="experience-content" class="content-tab">
+            <h2>Experiences</h2>
+            <ul><li>Expert Contributor | Quizlet Inc. | San Francisco, California</li></ul>
+          </div>
+
+          <div id="milestones-content" class="content-tab">
+            <h2>Milestones</h2>
+            <ul>
+              <li>Dean's Lister for A.Y. 2022 - Present</li>
+              <li>USG Senator [CICS] - 2024 to 2025</li>
+              <li>Excellence in Leadership [Legislative Councilor] - 2024</li>
+              <li>Consultative Committee [USG] - 2024</li>
+              <li>Data Management Committee Head - 2023 to 2024</li>
+              <li>Junior Officer for Outreach and Initiatives Award - 2023</li>
+              <li>Logistics Committee Member - 2022</li>
+            </ul>
+          </div>
+        </div>
+
+<div id="works-content" class="content-tab">
+  <iframe src="/acilo/mongo-view" allowfullscreen loading="lazy"></iframe>
+</div>
+
+
+
+        <div class="image-container">
+          <img src="Rei2.jpg" alt="Rei the Adventurer" />
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+  function showContent(contentId, event) {
+  document.querySelectorAll('.content-tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  document.querySelectorAll('.banner-item button').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  document.getElementById(contentId + '-content').classList.add('active');
+  event.target.classList.add('active');
+
+  const imageContainer = document.querySelector('.image-container');
+  const textContent = document.querySelector('.text-content');
+
+  if (contentId === 'works') {
+    if (imageContainer) {
+      imageContainer.style.opacity = '0';
+      imageContainer.style.visibility = 'hidden';
+      imageContainer.style.position = 'absolute';
+    }
+    if (textContent) {
+      textContent.style.opacity = '0';
+      textContent.style.visibility = 'hidden';
+      textContent.style.position = 'absolute';
+    }
+  } else {
+    if (imageContainer) {
+      imageContainer.style.opacity = '1';
+      imageContainer.style.visibility = 'visible';
+      imageContainer.style.position = 'relative';
+    }
+    if (textContent) {
+      textContent.style.opacity = '1';
+      textContent.style.visibility = 'visible';
+      textContent.style.position = 'relative';
+    }
+  }
+}
+
+  window.onload = () => {
+    document.getElementById('about-content').classList.add('active');
+  };
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Website Feedback Form</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://img.freepik.com/free-photo/anime-style-galaxy-background_23-2151133868.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #e0e0e0;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 30, 0.85);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+
+    .form-container {
+      position: relative;
+      max-width: 600px;
+      margin: 100px auto;
+      background-color: rgba(15, 15, 40, 0.85);
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+      z-index: 1;
+    }
+
+    h1 {
+      text-align: center;
+      color: #64ffda;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1.2rem;
+      font-weight: bold;
+      color: #c0f7ff;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      background-color: #0e1a2b;
+      border: 1px solid #64ffda;
+      border-radius: 6px;
+      color: #e0f7fa;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .stars {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+      margin-top: 0.5rem;
+      font-size: 2rem;
+    }
+
+    .stars input {
+      display: none;
+    }
+
+    .stars label {
+      color: #444;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .stars label:hover,
+    .stars label:hover ~ label {
+      color: #ffd700;
+    }
+
+    .stars input:checked ~ label {
+      color: #444;
+    }
+
+    .stars input:checked + label,
+    .stars input:checked + label ~ label {
+      color: #ffd700;
+    }
+
+    .button-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+button, .back-button {
+  padding: 0.75rem 1.5rem;
+  background-color: #64ffda;
+  border: none;
+  border-radius: 6px;
+  color: #0a192f;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center;
+  text-decoration: none;
+  width: auto;
+  min-width: 120px;
+}
+
+button:hover, .back-button:hover {
+  background-color: #52d1b2;
+}
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="form-container">
+    <h1>Feedback</h1>
+    <form id="feedbackForm" method="post">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required />
+
+      <label>Rate Our Website</label>
+      <div class="stars">
+        <input type="radio" id="star1" name="rating" value="5" required />
+        <label for="star1">★</label>
+
+        <input type="radio" id="star2" name="rating" value="4" />
+        <label for="star2">★</label>
+
+        <input type="radio" id="star3" name="rating" value="3" />
+        <label for="star3">★</label>
+
+        <input type="radio" id="star4" name="rating" value="2" />
+        <label for="star4">★</label>
+
+        <input type="radio" id="star5" name="rating" value="1" />
+        <label for="star5">★</label>
+      </div>
+
+      <label for="comments">Comments / Suggestions</label>
+      <textarea id="comments" name="comments" placeholder="We'd love to hear from you..."></textarea>
+
+      <button type="submit">Submit</button>
+        <a href="home.html" class="back-button">← Back to Home</a>
+</form>
+  </div>
+
+  <script>
+    document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const rating = document.querySelector("input[name='rating']:checked")?.value || '';
+      const comments = document.getElementById("comments").value.trim();
+
+      if (!name || !rating) {
+        alert("⚠️ Please complete all required fields.");
+        return;
+      }
+
+      const data = {
+        fullName: name,
+        rating: rating,
+        comments: comments
+      };
+
+      fetch("https://script.google.com/macros/s/AKfycby8td6eZWCF7-9bB1GO52MLTG7ZXr1VCm8IflC4J-8qssnJD2LauFDEmWmFPTlAk7iJ/exec", {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        alert("✅ Thank you for your feedback!");
+        document.getElementById("feedbackForm").reset();
+      })
+      .catch(err => {
+        alert("❌ Submission failed. Please try again.");
+        console.error(err);
+      });
+    });
+  </script>
+</body>
+</html>

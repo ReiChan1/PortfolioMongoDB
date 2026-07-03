@@ -1,0 +1,12 @@
+{
+  "name": "mongofiles",
+  "version": "1.0.0",
+  "main": "Document.js",
+  "scripts": {
+    "test": " ",
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
